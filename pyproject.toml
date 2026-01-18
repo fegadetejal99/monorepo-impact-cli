@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "monorepo-impact-cli"
+version = "0.1.0"
+description = "Impact-aware git diff analyzer and release-notes generator for microservices monorepos"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [
+    { name = "fegadetejal99" },
+]
+keywords = ["monorepo", "microservices", "git-diff", "impact-analysis", "release-notes", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+dependencies = [
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+monorepo-impact-cli = "monorepo_impact_cli.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/fegadetejal99/monorepo-impact-cli"
+Repository = "https://github.com/fegadetejal99/monorepo-impact-cli"
+Issues = "https://github.com/fegadetejal99/monorepo-impact-cli/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
