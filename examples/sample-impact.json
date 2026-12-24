@@ -1,0 +1,272 @@
+{
+  "repo": "microservices-platform",
+  "base": "27f556a~1",
+  "head": "27f556a",
+  "summary": {
+    "total_files": 5,
+    "changed_services": 1,
+    "impacted_services": 5,
+    "breaking_changes": 0
+  },
+  "changed_services": [
+    {
+      "service": "websocket-service",
+      "is_service": true,
+      "files": [
+        {
+          "path": "websocket-service/README.md",
+          "status": "M",
+          "service": "websocket-service",
+          "additions": 30,
+          "deletions": 1,
+          "category": "docs"
+        },
+        {
+          "path": "websocket-service/pom.xml",
+          "status": "M",
+          "service": "websocket-service",
+          "additions": 37,
+          "deletions": 9,
+          "category": "config"
+        },
+        {
+          "path": "websocket-service/src/main/java/com/tejalf/websocket/config/RedisTaskEventConfig.java",
+          "status": "A",
+          "service": "websocket-service",
+          "additions": 36,
+          "deletions": 0,
+          "category": "code"
+        },
+        {
+          "path": "websocket-service/src/main/java/com/tejalf/websocket/listener/TaskStatusEventListener.java",
+          "status": "A",
+          "service": "websocket-service",
+          "additions": 34,
+          "deletions": 0,
+          "category": "event"
+        },
+        {
+          "path": "websocket-service/src/main/resources/application.yml",
+          "status": "M",
+          "service": "websocket-service",
+          "additions": 20,
+          "deletions": 1,
+          "category": "event"
+        }
+      ],
+      "api_changes": [],
+      "event_changes": [
+        {
+          "kind": "event",
+          "action": "added",
+          "name": "/topic/tasks",
+          "file": "websocket-service/src/main/java/com/tejalf/websocket/listener/TaskStatusEventListener.java",
+          "breaking": false,
+          "detail": "Event channel added (config/publish)"
+        },
+        {
+          "kind": "event",
+          "action": "added",
+          "name": "task.status.changed",
+          "file": "websocket-service/src/main/resources/application.yml",
+          "breaking": false,
+          "detail": "Event channel added (config)"
+        }
+      ],
+      "config_changes": [
+        {
+          "kind": "config",
+          "action": "added",
+          "name": "CONFIG_SERVER_URL",
+          "file": "websocket-service/src/main/resources/application.yml",
+          "breaking": false,
+          "detail": "Config/env key added",
+          "new_value": "http://localhost:8888"
+        },
+        {
+          "kind": "config",
+          "action": "added",
+          "name": "REDIS_ENABLED",
+          "file": "websocket-service/src/main/resources/application.yml",
+          "breaking": false,
+          "detail": "Config/env key added",
+          "new_value": "true"
+        },
+        {
+          "kind": "config",
+          "action": "added",
+          "name": "REDIS_HOST",
+          "file": "websocket-service/src/main/resources/application.yml",
+          "breaking": false,
+          "detail": "Config/env key added",
+          "new_value": "localhost"
+        },
+        {
+          "kind": "config",
+          "action": "added",
+          "name": "REDIS_PORT",
+          "file": "websocket-service/src/main/resources/application.yml",
+          "breaking": false,
+          "detail": "Config/env key added",
+          "new_value": "6379"
+        },
+        {
+          "kind": "config",
+          "action": "added",
+          "name": "SERVER_PORT",
+          "file": "websocket-service/src/main/resources/application.yml",
+          "breaking": false,
+          "detail": "Config/env key added",
+          "new_value": "9999"
+        },
+        {
+          "kind": "config",
+          "action": "added",
+          "name": "TASK_STATUS_CHANNEL",
+          "file": "websocket-service/src/main/resources/application.yml",
+          "breaking": false,
+          "detail": "Config/env key added",
+          "new_value": "task.status.changed"
+        },
+        {
+          "kind": "config",
+          "action": "added",
+          "name": "management.endpoint.health.show-details",
+          "file": "websocket-service/src/main/resources/application.yml",
+          "breaking": false,
+          "detail": "Config/env key added",
+          "new_value": "always"
+        },
+        {
+          "kind": "config",
+          "action": "added",
+          "name": "management.endpoints.web.exposure.include",
+          "file": "websocket-service/src/main/resources/application.yml",
+          "breaking": false,
+          "detail": "Config/env key added",
+          "new_value": "health,info,metrics,prometheus"
+        },
+        {
+          "kind": "config",
+          "action": "added",
+          "name": "redis.enabled",
+          "file": "websocket-service/src/main/resources/application.yml",
+          "breaking": false,
+          "detail": "Config/env key added",
+          "new_value": "${REDIS_ENABLED:true}"
+        },
+        {
+          "kind": "config",
+          "action": "added",
+          "name": "redis.task-status-channel",
+          "file": "websocket-service/src/main/resources/application.yml",
+          "breaking": false,
+          "detail": "Config/env key added",
+          "new_value": "${TASK_STATUS_CHANNEL:task.status.changed}"
+        },
+        {
+          "kind": "config",
+          "action": "added",
+          "name": "spring.config.import",
+          "file": "websocket-service/src/main/resources/application.yml",
+          "breaking": false,
+          "detail": "Config/env key added",
+          "new_value": "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}"
+        },
+        {
+          "kind": "config",
+          "action": "added",
+          "name": "spring.data.redis.host",
+          "file": "websocket-service/src/main/resources/application.yml",
+          "breaking": false,
+          "detail": "Config/env key added",
+          "new_value": "${REDIS_HOST:localhost}"
+        },
+        {
+          "kind": "config",
+          "action": "added",
+          "name": "spring.data.redis.port",
+          "file": "websocket-service/src/main/resources/application.yml",
+          "breaking": false,
+          "detail": "Config/env key added",
+          "new_value": "${REDIS_PORT:6379}"
+        },
+        {
+          "kind": "config",
+          "action": "modified",
+          "name": "server.port",
+          "file": "websocket-service/src/main/resources/application.yml",
+          "breaking": false,
+          "detail": "Config/env value updated",
+          "old_value": "9999",
+          "new_value": "${SERVER_PORT:9999}"
+        }
+      ],
+      "code_files": [
+        "websocket-service/src/main/java/com/tejalf/websocket/config/RedisTaskEventConfig.java"
+      ],
+      "doc_files": [
+        "websocket-service/README.md"
+      ],
+      "breaking_count": 0
+    }
+  ],
+  "other_changes": [],
+  "impacted_services": [
+    {
+      "service": "config-service",
+      "hop": 1,
+      "via": [
+        "websocket-service"
+      ],
+      "reasons": [
+        "websocket-service: added event channel 'task.status.changed' (referenced by config-service)"
+      ]
+    },
+    {
+      "service": "gateway-service",
+      "hop": 1,
+      "via": [
+        "websocket-service"
+      ],
+      "reasons": [
+        "websocket-service: 2 event change(s), 14 config change(s) (URL reference to 'websocket-service' in gateway-service/src/main/resources/application.yml)",
+        "websocket-service: 2 event change(s), 14 config change(s) (calls/routes '/api/websocket')",
+        "websocket-service: 2 event change(s), 14 config change(s) (depends_on 'websocket-service' in docker-compose.yml)",
+        "websocket-service: 2 event change(s), 14 config change(s) (env WEBSOCKET_SERVICE_URL points to websocket-service)"
+      ]
+    },
+    {
+      "service": "notification-service",
+      "hop": 1,
+      "via": [
+        "websocket-service"
+      ],
+      "reasons": [
+        "websocket-service: added event channel 'task.status.changed' (referenced by notification-service)"
+      ]
+    },
+    {
+      "service": "platform-ui",
+      "hop": 1,
+      "via": [
+        "websocket-service"
+      ],
+      "reasons": [
+        "downstream of websocket-service -> gateway-service (depends_on 'gateway-service' in docker-compose.yml)",
+        "websocket-service: added event channel '/topic/tasks' (event channel '/topic/tasks')"
+      ]
+    },
+    {
+      "service": "worker-service",
+      "hop": 1,
+      "via": [
+        "websocket-service"
+      ],
+      "reasons": [
+        "websocket-service: added event channel 'task.status.changed' (referenced by worker-service)"
+      ]
+    }
+  ],
+  "breaking_changes": []
+}

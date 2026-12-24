@@ -1,0 +1,50 @@
+Monorepo Impact Analysis: microservices-platform
+Diff: 6ed8e29~1..6ed8e29
+Summary: 7 file(s), 1 changed service(s), 4 impacted downstream, 0 breaking change(s)
+
+Directly Changed Services:
+  - task-service (7 file(s))
+      [API] Added GET /api/tasks (task-service/app/main.py)
+      [API] Added GET /api/tasks/health (task-service/app/main.py)
+      [API] Added GET /api/tasks/{task_id} (task-service/app/main.py)
+      [API] Added GET /metrics (task-service/app/main.py)
+      [API] Added PATCH /api/tasks/{task_id}/status (task-service/app/main.py)
+      [API] Added POST /api/tasks (task-service/app/main.py)
+      [Event] Added task.created (task-service/app/events.py)
+      [Event] Added task.created (task-service/app/main.py)
+      [Config] Added DATABASE_URL (task-service/app/database.py)
+      [Config] Added REDIS_ENABLED (task-service/app/events.py)
+      [Config] Added REDIS_URL (task-service/app/events.py)
+      [Config] Added TASK_CREATED_CHANNEL (task-service/app/events.py)
+      [Code] task-service/app/__init__.py
+      [Code] task-service/requirements.txt
+      [Docs] task-service/README.md
+
+Potentially Impacted Downstream Services:
+  - gateway-service (direct)
+      why: task-service: 6 API change(s), 2 event change(s), 4 config change(s) (URL reference to 'task-service' in gateway-service/src/main/resources/application.yml)
+      why: task-service: 6 API change(s), 2 event change(s), 4 config change(s) (depends_on 'task-service' in docker-compose.yml)
+      why: task-service: 6 API change(s), 2 event change(s), 4 config change(s) (env TASK_SERVICE_URL points to task-service)
+      why: task-service: added route 'GET /api/tasks' (calls/routes '/api/tasks')
+      why: task-service: added route 'GET /api/tasks/health' (calls/routes '/api/tasks')
+      why: task-service: added route 'GET /api/tasks/{task_id}' (calls/routes '/api/tasks')
+      why: task-service: added route 'PATCH /api/tasks/{task_id}/status' (calls/routes '/api/tasks')
+      why: task-service: added route 'POST /api/tasks' (calls/routes '/api/tasks')
+      why: task-service: added route 'GET /api/tasks/health' (calls/routes '/api/tasks/health')
+      why: task-service: 6 API change(s), 2 event change(s), 4 config change(s) (env 'TASK_SERVICE_URL')
+  - platform-ui (direct)
+      why: task-service: added route 'GET /api/tasks' (calls/routes '/api/tasks')
+      why: task-service: added route 'GET /api/tasks/health' (calls/routes '/api/tasks')
+      why: task-service: added route 'GET /api/tasks/{task_id}' (calls/routes '/api/tasks')
+      why: task-service: added route 'PATCH /api/tasks/{task_id}/status' (calls/routes '/api/tasks')
+      why: task-service: added route 'POST /api/tasks' (calls/routes '/api/tasks')
+      why: task-service: added route 'GET /api/tasks/health' (calls/routes '/api/tasks/health')
+      why: downstream of task-service -> gateway-service (depends_on 'gateway-service' in docker-compose.yml)
+  - worker-service (direct)
+      why: task-service: 6 API change(s), 2 event change(s), 4 config change(s) (depends_on 'task-service' in docker-compose.yml)
+      why: task-service: 6 API change(s), 2 event change(s), 4 config change(s) (env TASK_SERVICE_URL points to task-service)
+      why: task-service: added route 'PATCH /api/tasks/{task_id}/status' (calls/routes '/api/tasks/{param}/status')
+      why: task-service: added event channel 'task.created' (subscribes to event channel 'task.created')
+      why: task-service: 6 API change(s), 2 event change(s), 4 config change(s) (env 'TASK_SERVICE_URL')
+  - notification-service (hop 2)
+      why: downstream of task-service -> worker-service (subscribes to event channel 'task.status.changed' published by worker-service)

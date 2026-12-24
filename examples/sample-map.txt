@@ -1,0 +1,48 @@
+Service Dependency Map: microservices-platform
+Services (8):
+  - auth-service (service, 3 route(s))
+  - config-service (config, 1 event(s))
+  - gateway-service (gateway, 3 route(s))
+  - notification-service (service, 2 event(s))
+  - platform-ui (ui, 1 event(s))
+  - task-service (service, 6 route(s), 2 event(s))
+  - websocket-service (service, 3 route(s), 4 event(s))
+  - worker-service (worker, 4 event(s))
+
+Dependencies (36):
+  - auth-service -> config-service [compose]: depends_on 'config-service' in docker-compose.yml
+  - auth-service -> config-service [config]: config file 'config-service/config-repo/auth-service.yml'
+  - auth-service -> config-service [config]: env CONFIG_SERVER_URL points to config-service
+  - gateway-service -> auth-service [compose]: depends_on 'auth-service' in docker-compose.yml
+  - gateway-service -> auth-service [config]: env AUTH_SERVICE_URL points to auth-service
+  - gateway-service -> auth-service [route]: calls/routes '/api/auth'
+  - gateway-service -> auth-service [route]: calls/routes '/api/auth/login'
+  - gateway-service -> auth-service [service-ref]: URL reference to 'auth-service' in gateway-service/src/main/resources/application.yml
+  - gateway-service -> config-service [compose]: depends_on 'config-service' in docker-compose.yml
+  - gateway-service -> config-service [config]: config file 'config-service/config-repo/gateway-service.yml'
+  - gateway-service -> config-service [config]: env CONFIG_SERVER_URL points to config-service
+  - gateway-service -> task-service [compose]: depends_on 'task-service' in docker-compose.yml
+  - gateway-service -> task-service [config]: env 'TASK_SERVICE_URL'
+  - gateway-service -> task-service [config]: env TASK_SERVICE_URL points to task-service
+  - gateway-service -> task-service [route]: calls/routes '/api/tasks'
+  - gateway-service -> task-service [route]: calls/routes '/api/tasks/health'
+  - gateway-service -> task-service [service-ref]: URL reference to 'task-service' in gateway-service/src/main/resources/application.yml
+  - gateway-service -> websocket-service [compose]: depends_on 'websocket-service' in docker-compose.yml
+  - gateway-service -> websocket-service [config]: env WEBSOCKET_SERVICE_URL points to websocket-service
+  - gateway-service -> websocket-service [route]: calls/routes '/api/websocket'
+  - gateway-service -> websocket-service [service-ref]: URL reference to 'websocket-service' in gateway-service/src/main/resources/application.yml
+  - notification-service -> worker-service [event]: subscribes to event channel 'task.status.changed' published by worker-service
+  - platform-ui -> auth-service [route]: calls/routes '/api/auth/health'
+  - platform-ui -> auth-service [route]: calls/routes '/api/auth/login'
+  - platform-ui -> gateway-service [compose]: depends_on 'gateway-service' in docker-compose.yml
+  - platform-ui -> task-service [route]: calls/routes '/api/tasks'
+  - platform-ui -> task-service [route]: calls/routes '/api/tasks/health'
+  - platform-ui -> websocket-service [event]: event channel '/topic/tasks'
+  - websocket-service -> config-service [compose]: depends_on 'config-service' in docker-compose.yml
+  - websocket-service -> config-service [config]: config file 'config-service/config-repo/websocket-service.yml'
+  - websocket-service -> config-service [config]: env CONFIG_SERVER_URL points to config-service
+  - worker-service -> task-service [compose]: depends_on 'task-service' in docker-compose.yml
+  - worker-service -> task-service [config]: env 'TASK_SERVICE_URL'
+  - worker-service -> task-service [config]: env TASK_SERVICE_URL points to task-service
+  - worker-service -> task-service [event]: subscribes to event channel 'task.created'
+  - worker-service -> task-service [route]: calls/routes '/api/tasks/{param}/status'
